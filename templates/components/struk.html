@@ -1,0 +1,140 @@
+{% if data_struk %}
+
+<div class="struk-container">
+
+    <div class="struk" id="strukParkir">
+
+        <h2>SMART PARKING</h2>
+
+
+        <p class="subtitle">
+
+            {% if data_struk.status == 'Masuk' %}
+
+                TIKET MASUK PARKIR
+
+            {% else %}
+
+                STRUK KELUAR PARKIR
+
+            {% endif %}
+
+        </p>
+
+
+        {% if data_struk.foto_masuk %}
+
+            <img src="{{ url_for('tampilkan_foto', nama_file=data_struk.foto_masuk) }}"
+                 alt="Foto kendaraan masuk">
+
+        {% endif %}
+
+
+        <div class="struk-row">
+
+            <span>ID Parkir</span>
+
+            <strong>#{{ data_struk.id }}</strong>
+
+        </div>
+
+
+        <div class="struk-row">
+
+            <span>Nomor Plat</span>
+
+            <strong>{{ data_struk.plat }}</strong>
+
+        </div>
+
+
+        <div class="struk-row">
+
+            <span>Jenis Kendaraan</span>
+
+            <strong>{{ data_struk.jenis }}</strong>
+
+        </div>
+
+
+        <div class="struk-row">
+
+            <span>Waktu Masuk</span>
+
+            <strong>{{ data_struk.waktu_masuk }}</strong>
+
+        </div>
+
+
+        {% if data_struk.status == 'Keluar' %}
+
+            <div class="struk-row">
+
+                <span>Waktu Keluar</span>
+
+                <strong>{{ data_struk.waktu_keluar }}</strong>
+
+            </div>
+
+
+            <div class="struk-row">
+
+                <span>Durasi Parkir</span>
+
+                <strong>{{ data_struk.durasi }} menit</strong>
+
+            </div>
+
+
+            <div class="struk-row struk-total">
+
+                <span>Total Tarif</span>
+
+                <span>{{ data_struk.tarif | rupiah }}</span>
+
+            </div>
+
+
+        {% else %}
+
+            <p class="note">
+
+                Simpan tiket ini sampai
+                kendaraan keluar dari parkiran.
+
+            </p>
+
+        {% endif %}
+
+
+        <p class="thanks">
+
+            Terima kasih telah menggunakan
+            Smart Parking System.
+
+        </p>
+
+    </div>
+
+
+    <div class="button-row no-print">
+
+        <button onclick="window.print()">
+
+            Cetak Struk
+
+        </button>
+
+
+        <a class="button gray"
+           href="{{ url_for('home') }}">
+
+            Kembali
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}

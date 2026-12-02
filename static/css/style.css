@@ -1,0 +1,639 @@
+
+/* ==========================================
+   SMART PARKING SYSTEM
+   MIDNIGHT NAVY - DARK ELEGANT
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --background: #070D1C;
+    --navy: #0B1428;
+    --card: #101C33;
+    --panel: #162541;
+    --border: #293A57;
+
+    --white: #F1F5FC;
+    --silver: #CFD8E8;
+    --muted: #91A0B8;
+
+    --blue: #526F9D;
+    --blue-hover: #6685B5;
+
+    --green: #167A50;
+    --red: #B83242;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+}
+
+/* POLA BACKGROUND */
+
+body {
+    background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    background: #080F20;
+    color: white;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 28px auto;
+}
+
+.heading {
+    margin-bottom: 22px;
+}
+
+.heading h2 {
+    margin-bottom: 7px;
+    color: var(--white);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ==========================================
+   STATISTIK PARKIR
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    border-left: 4px solid var(--blue);
+    box-shadow: 0 4px 15px #00000025;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    background: var(--panel);
+    transform: translateY(-3px);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: var(--white);
+    font-size: 28px;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.green-border {
+    border-left-color: #27996A;
+}
+
+.red-border {
+    border-left-color: #C74A59;
+}
+
+.purple-border {
+    border-left-color: #8295C5;
+}
+
+/* ==========================================
+   MENU DETEKSI
+========================================== */
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000025;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+    color: var(--white);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* ==========================================
+   WEBCAM
+========================================== */
+
+video {
+    width: 100%;
+    height: 250px;
+    background: #050B17;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   TOMBOL
+========================================== */
+
+button,
+.button {
+    display: inline-block;
+    border: 1px solid transparent;
+    background: var(--blue);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.button:hover {
+    background: var(--blue-hover);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #39465B;
+    color: #AAB5C6;
+    cursor: not-allowed;
+}
+
+.green {
+    background: var(--green);
+    color: white;
+}
+
+.green:hover {
+    background: #209363;
+}
+
+.red {
+    background: var(--red);
+    color: white;
+}
+
+.red:hover {
+    background: #D04453;
+}
+
+.gray {
+    background: #394963;
+    color: white;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   UPLOAD FOTO
+========================================== */
+
+.upload-area {
+    border: 2px dashed #394B68;
+    background: var(--navy);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    min-height: 250px;
+}
+
+.upload-area:hover {
+    border-color: #8295C5;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+input[type="file"] {
+    margin: 20px 0;
+    max-width: 100%;
+    color: var(--muted);
+}
+
+.preview {
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.status {
+    color: #AFC2E0;
+    font-size: 13px;
+    margin-top: 13px;
+}
+
+/* ==========================================
+   HASIL DETEKSI
+========================================== */
+
+.result {
+    margin-top: 24px;
+}
+
+.result-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.result-photo {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #080F20;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    color: var(--silver);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #394B68;
+    border-radius: 7px;
+    font-size: 16px;
+    background: var(--navy);
+    color: white;
+    outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: #8295C5;
+    box-shadow: 0 0 0 2px #8295C525;
+}
+
+select option {
+    background: var(--card);
+    color: white;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.plate-input {
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 25px !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: #080F20 !important;
+    color: var(--white) !important;
+    border: 1px solid #526F9D !important;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   NOTIFIKASI
+========================================== */
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #123B2D;
+    color: #9BE6BF;
+    border: 1px solid #226C4D;
+}
+
+.alert-error {
+    background: #3B1A24;
+    color: #FFADB5;
+    border: 1px solid #853B49;
+}
+
+.alert-info {
+    background: #172A48;
+    color: #C4D5F0;
+    border: 1px solid #354D72;
+}
+
+/* ==========================================
+   RIWAYAT PARKIR
+========================================== */
+
+.history {
+    margin-top: 25px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background: #192946;
+    padding: 14px;
+    text-align: left;
+    color: var(--silver);
+}
+
+td {
+    padding: 14px;
+    color: #D3DCEB;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #172541;
+}
+
+.thumbnail {
+    width: 75px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #080F20;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-masuk {
+    background: #123B2D;
+    color: #9BE6BF;
+}
+
+.badge-keluar {
+    background: #293852;
+    color: #CFD8E8;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.loading {
+    display: none;
+    margin-top: 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 4px solid #293A57;
+    border-top: 4px solid #8295C5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================
+   STRUK PARKIR
+========================================== */
+
+.struk-container {
+    margin: 25px auto;
+    max-width: 420px;
+}
+
+.struk {
+    background: var(--card);
+    color: var(--white);
+    border: 1px dashed #52627D;
+    padding: 25px;
+}
+
+.struk h2,
+.struk .subtitle {
+    text-align: center;
+}
+
+.struk .subtitle {
+    color: var(--muted);
+    margin: 8px 0 20px;
+    font-size: 13px;
+}
+
+.struk img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.struk-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.struk-total {
+    border-top: 2px dashed #52627D;
+    margin-top: 12px;
+    padding-top: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.thanks {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    background: #080F20;
+    border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .menu,
+    .result-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+}
+
+/* ==========================================
+   CETAK STRUK
+========================================== */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #strukParkir,
+    #strukParkir * {
+        visibility: visible;
+    }
+
+    #strukParkir {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: none;
+        background: white;
+        color: black;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+}

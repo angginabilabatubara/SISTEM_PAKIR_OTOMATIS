@@ -1,0 +1,59 @@
+
+<div class="card">
+
+    <h3>📷 Deteksi Webcam</h3>
+
+    <p class="description">
+        Aktifkan kamera untuk mendeteksi kendaraan
+        dan membaca nomor plat secara otomatis.
+    </p>
+
+    <!-- TAMPILAN KAMERA -->
+
+    <video id="video"
+           autoplay
+           playsinline
+           muted>
+    </video>
+
+    <canvas id="canvas" hidden></canvas>
+
+    <!-- TOMBOL KAMERA -->
+
+    <div class="button-row">
+
+        <button type="button"
+                onclick="mulaiKamera()">
+            Aktifkan Kamera
+        </button>
+
+        <button type="button"
+                class="green"
+                onclick="ambilGambar()">
+            Ambil Gambar
+        </button>
+
+        <button type="button"
+                class="red"
+                onclick="matikanKamera()">
+            Matikan Kamera
+        </button>
+
+    </div>
+
+    <!-- STATUS KAMERA -->
+
+    <p id="cameraStatus" class="status">
+        Kamera belum diaktifkan.
+    </p>
+
+    <!-- HASIL DETEKSI OTOMATIS -->
+
+    <div id="liveDetectionResult"
+         class="alert alert-info">
+
+        Hasil deteksi kendaraan akan muncul di sini.
+
+    </div>
+
+</div>

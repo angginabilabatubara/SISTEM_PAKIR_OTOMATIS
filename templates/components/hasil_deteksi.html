@@ -1,0 +1,126 @@
+{% if pesan %}
+
+<div class="card result" id="hasilDeteksi">
+
+    <h3>Hasil Deteksi Kendaraan</h3>
+
+
+    <div class="alert alert-info">
+
+        {{ pesan }}
+
+    </div>
+
+
+    {% if gambar %}
+
+    <div class="result-layout">
+
+        <div>
+
+            <img class="result-photo"
+                 src="{{ url_for('tampilkan_foto', nama_file=gambar) }}"
+                 alt="Foto kendaraan">
+
+        </div>
+
+
+        <div>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="gambar"
+                       value="{{ gambar }}">
+
+
+                <!-- JENIS KENDARAAN -->
+
+                <div class="field">
+
+                    <label>Jenis Kendaraan</label>
+
+                    <select name="jenis" required>
+
+                        <option value="">
+
+                            Pilih jenis kendaraan
+
+                        </option>
+
+
+                        <option value="Motor"
+                            {% if jenis == 'Motor' %}
+                                selected
+                            {% endif %}>
+
+                            Motor
+
+                        </option>
+
+
+                        <option value="Mobil"
+                            {% if jenis == 'Mobil' %}
+                                selected
+                            {% endif %}>
+
+                            Mobil
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NOMOR PLAT -->
+
+                <div class="field">
+
+                    <label>Nomor Plat Kendaraan</label>
+
+                    <input type="text"
+                           name="plat"
+                           class="plate-input"
+                           value="{{ plat if plat != 'Belum terbaca' else '' }}"
+                           placeholder="BL 1234 ABC"
+                           maxlength="15"
+                           required>
+
+                </div>
+
+
+                <!-- TOMBOL MASUK DAN KELUAR -->
+
+                <div class="action-buttons">
+
+                    <button type="submit"
+                            class="green"
+                            formaction="{{ url_for('parkir_masuk') }}">
+
+                        Masuk
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="red"
+                            formaction="{{ url_for('parkir_keluar') }}">
+
+                        Keluar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endif %} 

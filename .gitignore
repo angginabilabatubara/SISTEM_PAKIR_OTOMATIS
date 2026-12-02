@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+captures/
+database/*.db
+dataset_asli/
+dataset_plate/

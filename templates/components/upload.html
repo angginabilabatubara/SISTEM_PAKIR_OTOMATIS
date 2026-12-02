@@ -1,0 +1,71 @@
+<div class="card">
+
+    <h3>🖼️ Upload Foto Kendaraan</h3>
+
+    <p class="description">
+
+        Upload foto mobil atau motor
+        dengan nomor plat yang terlihat jelas.
+
+    </p>
+
+
+    <div class="upload-area">
+
+        <form action="{{ url_for('deteksi') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="uploadForm">
+
+
+            <div id="uploadIcon" class="upload-icon">
+
+                📁
+
+            </div>
+
+
+            <img id="previewFoto"
+                 class="preview"
+                 alt="Preview foto"
+                 hidden>
+
+
+            <p>Pilih foto kendaraan</p>
+
+
+            <input type="file"
+                   name="foto"
+                   id="foto"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   onchange="previewFoto(event)"
+                   required>
+
+            <br>
+
+
+            <button type="submit" id="btnFoto">
+
+                Proses Deteksi
+
+            </button>
+
+        </form>
+
+
+        <div class="loading" id="loadingFoto">
+
+            <div class="spinner"></div>
+
+            <p class="status">
+
+                Sedang mendeteksi kendaraan
+                dan membaca plat nomor...
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

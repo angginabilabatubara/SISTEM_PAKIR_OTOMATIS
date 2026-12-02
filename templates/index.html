@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    {% include "components/statistik.html" %}
+
+    <div class="menu">
+
+        {% include "components/webcam.html" %}
+
+        {% include "components/upload.html" %}
+
+    </div>
+
+    {% include "components/hasil_deteksi.html" %}
+
+    {% include "components/struk.html" %}
+
+    {% include "components/riwayat.html" %}
+
+{% endblock %}

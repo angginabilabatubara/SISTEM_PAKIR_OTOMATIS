@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 2
+names: ['plate', 'toyota']
+
+roboflow:
+  workspace: anpr-n2dbe
+  project: anpr-model-1
+  version: 1
+  license: MIT
+  url: https://universe.roboflow.com/anpr-n2dbe/anpr-model-1/dataset/1

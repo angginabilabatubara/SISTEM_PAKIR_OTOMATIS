@@ -1,0 +1,49 @@
+<div class="stats">
+
+    <div class="stat-card">
+
+        <p>Sedang Parkir</p>
+
+        <h2>{{ sedang_parkir }}</h2>
+
+        <small>
+            {{ total_motor }} Motor |
+            {{ total_mobil }} Mobil
+        </small>
+
+    </div>
+
+
+    <div class="stat-card green-border">
+
+        <p>Total Kendaraan Masuk</p>
+
+        <h2>{{ total_masuk }}</h2>
+
+        <small>Seluruh transaksi</small>
+
+    </div>
+
+
+    <div class="stat-card red-border">
+
+        <p>Total Kendaraan Keluar</p>
+
+        <h2>{{ total_keluar }}</h2>
+
+        <small>Parkir selesai</small>
+
+    </div>
+
+
+    <div class="stat-card purple-border">
+
+        <p>Total Tarif Parkir</p>
+
+        <h2>{{ pendapatan | rupiah }}</h2>
+
+        <small>Transaksi selesai</small>
+
+    </div>
+
+</div>

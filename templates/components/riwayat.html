@@ -1,0 +1,153 @@
+<div class="card history">
+
+    <h3>Riwayat Parkir Kendaraan</h3>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>No.</th>
+                    <th>Foto</th>
+                    <th>Nomor Plat</th>
+                    <th>Jenis</th>
+                    <th>Waktu Masuk</th>
+                    <th>Waktu Keluar</th>
+                    <th>Durasi</th>
+                    <th>Tarif</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in riwayat %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+
+                    <td>
+
+                        {% if item.foto_masuk %}
+
+                            <img class="thumbnail"
+                                 src="{{ url_for('tampilkan_foto', nama_file=item.foto_masuk) }}"
+                                 alt="Foto kendaraan">
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <strong>{{ item.plat }}</strong>
+
+                    </td>
+
+
+                    <td>{{ item.jenis }}</td>
+
+                    <td>{{ item.waktu_masuk }}</td>
+
+                    <td>{{ item.waktu_keluar or "-" }}</td>
+
+
+                    <td>
+
+                        {% if item.status == 'Keluar' %}
+
+                            {{ item.durasi }} menit
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if item.status == 'Keluar' %}
+
+                            {{ item.tarif | rupiah }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if item.status == 'Masuk' %}
+
+                            <span class="badge badge-masuk">
+
+                                Sedang Parkir
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-keluar">
+
+                                Keluar
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a class="button"
+                           href="{{ url_for('struk', id_parkir=item.id) }}">
+
+                            Struk
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="10" class="empty">
+
+                        Belum ada data parkir kendaraan.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
